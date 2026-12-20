@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURA — Barbería y peluquería de autor. Cortes de precisión, degradados limpios, diseño de barba y reserva directa por WhatsApp." />
+  <meta name="theme-color" content="#FBF9F5" />
+  <meta property="og:title" content="AURA — Barbería &amp; Peluquería de Autor" />
+  <meta property="og:description" content="Luz, precisión en tijera y navaja, y citas directas por WhatsApp." />
+  <meta property="og:type" content="website" />
+  <title>AURA — Barbería &amp; Peluquería de Autor</title>
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4C5C'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23E09F3E' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23FBF9F5'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial luminosa) + Plus Jakarta Sans (limpia y moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO (:ROOT) — PALETA "AURA" LUMINOSA, VIVA Y PREMIUM
+       ========================================================================== */
+    :root {
+      --bg-canvas: #FBF9F5;          /* Marfil solar luminoso */
+      --bg-surface: #FFFFFF;         /* Blanco puro para tarjetas */
+      --bg-elevated: #F2ECE1;        /* Crema cálida */
+      --bg-teal-tint: #EAF3F5;       /* Aura aguamarina suave */
+
+      --ink-primary: #13222A;        /* Azul petróleo profundo */
+      --ink-secondary: #3D525E;      /* Pizarra luminosa */
+      --ink-muted: #667B87;          /* Gris océano legible */
+      --ink-inverse: #FFFFFF;
+
+      --accent-primary: #0F4C5C;       /* Azul petróleo vibrante */
+      --accent-primary-hover: #17697E;/* Turquesa profundo */
+      --accent-gold: #D9922B;          /* Ámbar dorado cálido */
+      --accent-gold-hover: #E6A440;    /* Ámbar brillante */
+      --whatsapp-green: #1E8E4E;
+      --whatsapp-green-hover: #25A55C;
+
+      --border-subtle: rgba(19, 34, 42, 0.10);
+      --border-teal: rgba(15, 76, 92, 0.24);
+      --border-gold: rgba(217, 146, 43, 0.35);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 10px 26px rgba(19, 34, 42, 0.06);
+      --shadow-md: 0 22px 48px rgba(19, 34, 42, 0.11);
+      --shadow-teal: 0 14px 32px rgba(15, 76, 92, 0.20);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 220ms;
+      --t-base: 360ms;
+
+      --container-max: 1200px;
+      --header-h: 78px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 86% 8%, rgba(217, 146, 43, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 38%, rgba(15, 76, 92, 0.08), transparent 45%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       2. UTILIDADES & BOTONES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background-color: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    .h1, .h2, .h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .h1 {
+      font-size: clamp(2.65rem, 5.8vw, 4.55rem);
+    }
+
+    .h2 {
+      font-size: clamp(2rem, 3.9vw, 3.1rem);
+    }
+
+    .h3 {
+      font-size: clamp(1.26rem, 1.85vw, 1.52rem);
+    }
+
+    .lead {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      transition: transform var(--t-fast) var(--ease-out),
+                  background-color var(--t-fast) var(--ease-out),
+                  border-color var(--t-fast) var(--ease-out),
+                  box-shadow var(--t-fast) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--ink-inverse);
+      box-shadow: var(--shadow-teal);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-gold {
+      background-color: var(--accent-gold);
+      color: var(--ink-inverse);
+      box-shadow: 0 12px 26px rgba(217, 146, 43, 0.26);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp-green);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(30, 142, 78, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-green-hover);
+    }
+
+    .btn-lg {
+      min-height: 54px;
+      padding: 0 30px;
+      font-size: 0.98rem;
+    }
+
+    /* Reveal al scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. NAVEGACIÓN & MENÚ MÓVIL
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: rgba(251, 249, 245, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 24px rgba(19, 34, 42, 0.06);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: 1.56rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-halo {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-primary));
+      box-shadow: 0 0 0 4px rgba(217, 146, 43, 0.18);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--t-fast) var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-gold);
+      transition: width var(--t-fast) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      min-height: 42px;
+      padding: 0 20px;
+      font-size: 0.84rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Cajón móvil */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background-color: var(--bg-canvas);
+      z-index: 99;
+      padding: 32px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform var(--t-base) var(--ease-out), visibility var(--t-base);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 16px 6px;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       4. HERO LUMINOSO ESTILO AURA
+       ========================================================================== */
+    .hero {
+      padding-block: 42px 72px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: 58px 92px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 54px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-copy h1 em {
+      font-style: italic;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-teal);
+      background-color: var(--bg-elevated);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 5;
+      max-height: 600px;
+      width: 100%;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 750ms var(--ease-out);
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-badge-card {
+      position: relative;
+      margin-top: -32px;
+      margin-inline: 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-badge-card {
+        position: absolute;
+        bottom: 24px;
+        left: -24px;
+        right: auto;
+        margin: 0;
+        max-width: 340px;
+      }
+    }
+
+    .badge-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .badge-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-inverse);
+      background-color: var(--accent-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. CINTA VIBRANTE DE ESPECIALIDADES
+       ========================================================================== */
+    .marquee-band {
+      background-color: var(--accent-primary);
+      color: var(--ink-inverse);
+      padding-block: 15px;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      width: max-content;
+      animation: marqueeSlide 30s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-gold-hover);
+    }
+
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       6. CATÁLOGO DE CORTES, DISEÑOS & SERVICIOS
+       ========================================================================== */
+    .services-section {
+      padding-block: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--t-fast) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--accent-primary);
+      color: var(--ink-inverse);
+      border-color: var(--accent-primary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t-base) var(--ease-out),
+                  border-color var(--t-base) var(--ease-out),
+                  box-shadow var(--t-base) var(--ease-out);
+    }
+
+    .service-card[hidden] {
+      display: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-teal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .service-card:hover .service-media img {
+      transform: scale(1.05);
+    }
+
+    .service-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .service-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-price {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-primary);
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .book-link {
+      font-weight: 700;
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+    }
+
+    .book-link:hover {
+      color: var(--accent-gold);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       7. EXPERIENCIA AURA & ESTÁNDAR
+       ========================================================================== */
+    .aura-section {
+      background-color: var(--bg-teal-tint);
+      padding-block: 84px;
+      border-top: 1px solid var(--border-teal);
+      border-bottom: 1px solid var(--border-teal);
+    }
+
+    .aura-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .aura-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 60px;
+      }
+    }
+
+    .aura-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-teal);
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-md);
+      background-color: var(--bg-surface);
+    }
+
+    .aura-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 18px;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .pillar-num {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-primary);
+      color: var(--ink-inverse);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .pillar-text p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       8. RESERVA DIRECTA POR WHATSAPP
+       ========================================================================== */
+    .booking-section {
+      padding-block: 84px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: stretch;
+      }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 540px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .quote-box {
+      margin-top: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-box blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.48;
+      color: var(--ink-primary);
+    }
+
+    .quote-box cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .whatsapp-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-teal);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .whatsapp-panel {
+        padding: 40px;
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-teal-tint);
+      border: 1px solid var(--border-teal);
+      color: var(--accent-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-block: 18px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink-primary);
+      color: #DCE5EA;
+      padding-block: 48px 32px;
+    }
+
+    .site-footer .brand-logo {
+      color: #FFFFFF;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-gold-hover);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #9FB1BC;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       10. MOVIMIENTO REDUCIDO
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn,
+      .service-card,
+      .hero-frame img,
+      .service-media img,
+      .mobile-drawer {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="AURA Barbería y Peluquería - Inicio">
+        <span class="brand-halo" aria-hidden="true"></span>
+        <span>AURA</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#servicios">Cortes &amp; Diseños</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+        <a
+          href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20un%20turno."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp header-cta"
+        >
+          Reservar por WhatsApp
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a href="#servicios" class="drawer-link">Cortes &amp; Diseños</a></li>
+      <li><a href="#experiencia" class="drawer-link">Experiencia</a></li>
+      <li><a href="#reservas" class="drawer-link">Reservas</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a
+        href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20un%20turno."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp drawer-link"
+      >
+        Reservar directo por WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Barbería &amp; peluquería · Estilo Aura</span>
+          <h1 class="h1">Tu mejor versión empieza en un corte con <em>luz propia.</em></h1>
+          <p class="lead">
+            En <strong>AURA</strong> diseñamos degradados limpios, cortes a tijera, textura moderna y perfiles de barba impecables en un espacio luminoso, fresco y de alto nivel.
+          </p>
+          <div class="hero-actions">
+            <a href="#servicios" class="btn btn-primary">Ver cortes y diseños</a>
+            <a
+              href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20consultar%20horarios%20disponibles."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              Pedir turno por WhatsApp
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat-num">45 min</span>
+              <span class="stat-label">Sesión dedicada</span>
+            </div>
+            <div>
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Diseño a medida</span>
+            </div>
+            <div>
+              <span class="stat-num">PRO</span>
+              <span class="stat-label">Estilismo &amp; detalle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img
+              src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900&q=80&auto=format"
+              alt="Corte fade y degradado de precisión realizado en barbería"
+              width="900"
+              height="1125"
+              loading="eager"
+            />
+          </div>
+          <div class="hero-badge-card">
+            <div>
+              <span class="badge-kicker">Servicio insignia</span>
+              <div class="badge-title">Corte Fade + Diseño de Barba</div>
+            </div>
+            <span class="badge-price">$ 650</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta de especialidades -->
+    <div class="marquee-band" aria-label="Especialidades de barbería y peluquería">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Skin Fade &amp; Degradados Limpios</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Corte a Tijera &amp; Textura</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Diseño de Barba &amp; Navaja</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Estilismo &amp; Cuidado Capilar</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Skin Fade &amp; Degradados Limpios</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Corte a Tijera &amp; Textura</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Diseño de Barba &amp; Navaja</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Estilismo &amp; Cuidado Capilar</span>
+      </div>
+    </div>
+
+    <!-- Catálogo de cortes y diseños filtrable -->
+    <section class="services-section" id="servicios">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="eyebrow">Carta de estilos</span>
+            <h2 class="h2" style="margin-top: 10px;">Cortes, diseños &amp; servicios</h2>
+          </div>
+          <p class="lead">
+            Explorá nuestros estilos y reservá directo por WhatsApp el corte o diseño que mejor va con tu rostro.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar servicios por categoría">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="fade">Fade &amp; diseños</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tijera">Tijera &amp; textura</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="barba">Barba &amp; ritual</button>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <article class="service-card reveal" data-category="fade">
+            <div class="service-media">
+              <span class="service-tag">Fade &amp; diseño</span>
+              <img
+                src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80&auto=format"
+                alt="Corte Mid Fade con contornos definidos y acabado limpio"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Skin Fade &amp; Contornos</h3>
+                <span class="service-price">$ 480</span>
+              </div>
+              <p class="service-desc">
+                Degradado gradual sin marcas, contornos marcados a navaja y peinado con textura natural.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 40 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20Skin%20Fade%20%26%20Contornos."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="service-card reveal" data-category="tijera">
+            <div class="service-media">
+              <span class="service-tag">Tijera &amp; estilo</span>
+              <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format"
+                alt="Corte a tijera con volumen y movimiento natural"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Corte a Tijera &amp; Volumen</h3>
+                <span class="service-price">$ 500</span>
+              </div>
+              <p class="service-desc">
+                Ideal para cabello medio o largo: caída controlada, movimiento liviano, lavado y styling.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 45 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20Corte%20a%20Tijera%20%26%20Volumen."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="service-card reveal" data-category="barba">
+            <div class="service-media">
+              <span class="service-tag">Barba &amp; navaja</span>
+              <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80&auto=format"
+                alt="Perfilado y diseño de barba con navaja en barbería"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Diseño de Barba &amp; Toalla</h3>
+                <span class="service-price">$ 320</span>
+              </div>
+              <p class="service-desc">
+                Simetría según tus facciones, toalla caliente aromática, navaja de precisión y aceite hidratante.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 30 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20Dise%C3%B1o%20de%20Barba%20%26%20Toalla."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="service-card reveal" data-category="fade">
+            <div class="service-media">
+              <span class="service-tag">Diseño a medida</span>
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80&auto=format"
+                alt="Corte moderno texturizado con degradado lateral"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Crop Texturizado + Diseño</h3>
+                <span class="service-price">$ 520</span>
+              </div>
+              <p class="service-desc">
+                Textura superior marcada, laterales pulidos y líneas sutiles diseñadas a tu medida.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 45 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20Crop%20Texturizado%20%2B%20Dise%C3%B1o."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="service-card reveal" data-category="barba">
+            <div class="service-media">
+              <span class="service-tag">Combo completo</span>
+              <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80&auto=format"
+                alt="Combo de corte completo y arreglo de barba"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Experiencia Total AURA</h3>
+                <span class="service-price">$ 650</span>
+              </div>
+              <p class="service-desc">
+                Corte personalizado completo + perfilado de barba con ritual tibio + limpieza facial rápida.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 60 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20la%20Experiencia%20Total%20AURA."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio 6 -->
+          <article class="service-card reveal" data-category="tijera">
+            <div class="service-media">
+              <span class="service-tag">Peluquería</span>
+              <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format"
+                alt="Estilismo y cuidado capilar en peluquería"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="service-body">
+              <div class="service-top">
+                <h3 class="h3">Estilismo &amp; Cuidado Capilar</h3>
+                <span class="service-price">$ 420</span>
+              </div>
+              <p class="service-desc">
+                Lavado revitalizante, masaje capilar, nutrición ligera y peinado con acabado limpio todo el día.
+              </p>
+              <div class="service-footer">
+                <span>Duración: 35 min</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20Estilismo%20%26%20Cuidado%20Capilar."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-link"
+                >
+                  Reservar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia y estándar -->
+    <section class="aura-section" id="experiencia">
+      <div class="container aura-grid">
+        <div class="aura-visual reveal">
+          <img
+            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&auto=format"
+            alt="Trabajo de detalle y estilismo en barbería AURA"
+            width="900"
+            height="675"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">El espíritu de AURA</span>
+          <h2 class="h2" style="margin-top: 10px;">Un salón luminoso pensado para vos</h2>
+          <p class="lead" style="margin-top: 12px;">
+            Dejamos atrás los espacios oscuros y pesados: buena luz natural, asesoría real y cortes que mantienen su forma semana tras semana.
+          </p>
+
+          <div class="pillars-list">
+            <div class="pillar-card">
+              <span class="pillar-num">01</span>
+              <div class="pillar-text">
+                <h3 class="h3">Visagismo y asesoría real</h3>
+                <p>Analizamos tu tipo de rostro, remolinos y textura antes de tocar la máquina o la tijera.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="pillar-num">02</span>
+              <div class="pillar-text">
+                <h3 class="h3">Higiene impecable entre turnos</h3>
+                <p>Herramientas esterilizadas, navajas descartables nuevas y productos suaves con tu piel.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="pillar-num">03</span>
+              <div class="pillar-text">
+                <h3 class="h3">Puntualidad sin esperas eternas</h3>
+                <p>Cada turno tiene su tiempo reservado para atenderte con calma y precisión.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservas directas por WhatsApp -->
+    <section class="booking-section" id="reservas">
+      <div class="container booking-grid">
+        <div class="reveal">
+          <span class="eyebrow">Turnos &amp; consultas</span>
+          <h2 class="h2" style="margin-top: 10px;">Reservá tu turno directo por WhatsApp</h2>
+          <p class="lead" style="margin-top: 12px;">
+            Escribinos con el corte o servicio que querés y el día que te queda cómodo. Te respondemos al instante para confirmar tu hora.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <strong>Horarios de atención</strong>
+              <p>Mar a Sáb · 09:30 a 20:30</p>
+            </div>
+            <div class="info-card">
+              <strong>Modalidad</strong>
+              <p>Turnos agendados &amp; consultas</p>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <blockquote>
+              “Entrás, te asesoran de verdad, el lugar tiene una energía bárbara y salís con el corte exactamente como lo querías.”
+            </blockquote>
+            <cite>— Lucas M., cliente habitual de AURA</cite>
+          </div>
+        </div>
+
+        <div class="whatsapp-panel reveal">
+          <div>
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Agenda abierta · Confirmación rápida
+            </span>
+            <h3 class="h2" style="margin-top: 18px;">Hablá directo por WhatsApp</h3>
+            <p class="lead" style="margin-top: 10px;">
+              Sin registros ni formularios largos. Abrí el chat y elegí tu horario en segundos.
+            </p>
+          </div>
+
+          <ul class="checklist">
+            <li>Horarios disponibles hoy y durante toda la semana</li>
+            <li>Podés enviarnos foto de referencia del corte o diseño</li>
+            <li>Atención personalizada para corte, barba o combo</li>
+          </ul>
+
+          <div class="panel-actions">
+            <a
+              href="https://wa.me/59899000000?text=Hola%20AURA%2C%20quiero%20reservar%20un%20turno.%20D%C3%ADa%2Fhorario%20preferido%3A%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-lg"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+              Reservar ahora por WhatsApp
+            </a>
+            <span class="panel-note">Atención de martes a sábado de 09:30 a 20:30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="brand-logo">
+          <span class="brand-halo" aria-hidden="true"></span>
+          <span>AURA</span>
+        </a>
+
+        <ul class="footer-nav">
+          <li><a href="#servicios">Cortes &amp; Diseños</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> AURA Barbería &amp; Peluquería. Todos los derechos reservados.</span>
+        <span>Luz, estilo y precisión en cada corte.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: MENÚ MÓVIL, FILTROS Y REVEAL SCROLL
+       ======================================================================== -->
+  <script>
+    (function () {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 1. Header al hacer scroll
+      const header = document.getElementById("siteHeader");
+      function onScrollHeader() {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+      window.addEventListener("scroll", onScrollHeader, { passive: true });
+      onScrollHeader();
+
+      // 2. Menú móvil
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerLinks = document.querySelectorAll(".drawer-link");
+
+      function setDrawerState(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute(
+          "aria-label",
+          open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+        mobileDrawer.classList.toggle("is-open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          setDrawerState(!isOpen);
+        });
+      }
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerState(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menuToggle && menuToggle.getAttribute("aria-expanded") === "true") {
+          setDrawerState(false);
+          menuToggle.focus();
+        }
+      });
+
+      // 3. Aparición con IntersectionObserver
+      const revealElements = document.querySelectorAll(".reveal");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      } else {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      // 4. Filtros de servicios
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const serviceCards = document.querySelectorAll(".service-card");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selectedFilter = btn.getAttribute("data-filter");
+
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+
+          serviceCards.forEach(function (card) {
+            const category = card.getAttribute("data-category");
+            const matches = selectedFilter === "all" || category === selectedFilter;
+            card.hidden = !matches;
+            if (matches) {
+              card.classList.add("is-visible");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
